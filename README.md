@@ -81,7 +81,32 @@ The adapter expects these properties (rename in `adapters/pmt/notion.js` if your
 
 ## Google Calendar auth
 
-For a personal cron, the easiest path is a long-lived OAuth refresh token. See [Google's guide](https://developers.google.com/identity/protocols/oauth2) — the access token in `GOOGLE_CAL_TOKEN` needs to be refreshed before it expires. For a team setup, use a service account with domain-wide delegation.
+For a personal cron, get a long-lived OAuth refresh token — here's the quickest path:
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com) → Create a project → Enable **Google Calendar API**
+2. Create OAuth 2.0 credentials (type: Desktop app) → download the JSON
+3. Run the one-time auth flow:
+   ```bash
+   node scripts/get-token.js   # opens browser, saves refresh_token to .env
+   ```
+4. Add `GOOGLE_CAL_TOKEN` (the refresh token) as a GitHub Actions secret — it doesn't expire unless revoked
+
+For a team setup, use a service account with domain-wide delegation instead.
+
+## How to find your Notion database ID
+
+Open your Notion database in a browser. The URL looks like:
+```
+https://www.notion.so/yourworkspace/abc123def456...?v=...
+```
+The 32-character string between the last `/` and `?v=` is your `NOTION_TASKS_DB_ID`.
+You also need to share the database with your integration: open the database → ··· → Connections → select your integration.
+
+## You know it worked when
+
+- Running `node src/briefing.js` locally prints a briefing to the console (no Slack DM in local mode unless `SLACK_BOT_TOKEN` is set)
+- The GitHub Actions workflow shows a green check after its first scheduled run
+- The Slack DM arrives in your workspace at 07:30 CET Mon–Fri
 
 ## License
 
