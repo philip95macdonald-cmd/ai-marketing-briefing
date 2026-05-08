@@ -1,0 +1,30 @@
+name: Daily Marketing Briefing
+
+on:
+  schedule:
+    - cron: '30 5 * * 1-5'   # 07:30 CET (Mon–Fri)
+  workflow_dispatch:          # run manually from Actions tab
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate and send briefing
+        run: node src/briefing.js
+        env:
+          ANTHROPIC_API_KEY:   ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_CAL_TOKEN:    ${{ secrets.GOOGLE_CAL_TOKEN }}
+          NOTION_TOKEN:        ${{ secrets.NOTION_TOKEN }}
+          NOTION_TASKS_DB_ID:  ${{ secrets.NOTION_TASKS_DB_ID }}
+          SLACK_BOT_TOKEN:     ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_USER_ID:       ${{ secrets.SLACK_USER_ID }}
+          USER_TZ:             Europe/Berlin

@@ -1,0 +1,13 @@
+{
+  "name": "ai-marketing-briefing",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Daily AI briefing for marketing managers — pulls Google Calendar + Notion tasks, summarises via Claude, sends to Slack",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/briefing.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.0"
+  }
+}
