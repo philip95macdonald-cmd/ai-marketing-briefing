@@ -12,13 +12,13 @@ Notion Tasks    ─┘
 
 ## What the briefing looks like
 
-> **Heute fokussieren** — Campaign-Brief für Q3-Launch fertigstellen (Deadline morgen), SEA-Budget-Review vorbereiten.
+> **Focus today** — Finish campaign brief (deadline tomorrow), prepare budget review.
 >
-> **Zeitkritisch** — "Landingpage Copy" ist seit gestern überfällig.
+> **Time-sensitive** — "Landing page copy" is overdue since yesterday.
 >
-> **Meeting-Prep** — 10:00 Jour Fixe (4 Personen, kein Agenda-Doc gesetzt). 14:00–16:00 back-to-back, davor Puffer einplanen.
+> **Meeting prep** — 10:00 team sync (4 people, no agenda doc). 14:00–16:00 back-to-back — plan buffer beforehand.
 >
-> **Morgen** — Kein Pflichttermin vor 11:00, guter Slot für Deep Work.
+> **Tomorrow** — No mandatory meetings before 11:00, good slot for deep work.
 
 ## Setup
 
