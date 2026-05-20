@@ -24,7 +24,7 @@ Notion Tasks    ─┘
 
 **1. Clone and install**
 ```bash
-git clone https://github.com/philip95macdonald-cmd/ai-marketing-briefing
+git clone https://github.com/martechbuilder/ai-marketing-briefing
 cd ai-marketing-briefing
 npm install
 ```
